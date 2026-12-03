@@ -53,12 +53,12 @@ append_if_installed(gamesmenu, { "openttd", "openttd" }, "openttd")
 append_if_installed(gamesmenu, { "pcsx2", "pcsx2-qt" }, "pcsx2-qt")
 append_if_installed(gamesmenu, { "retroarch", "retroarch" }, "retroarch")
 append_if_installed(gamesmenu, { "rmg", "RMG" }, "RMG")
-append_if_installed(gamesmenu, { "steam", "steam" }, "steam")
+append_if_installed(gamesmenu, { "steam", "steam -system-composer" }, "steam")
 
 local devmenu = {}
 
 append_if_installed(devmenu, { "godot", "godot" }, "godot")
-append_if_installed(devmenu, { "rpg maker mv", "steam steam://rungameid/363890" }, "steam")
+append_if_installed(devmenu, { "rpg maker mv", "steam -system-composer steam://rungameid/363890" }, "steam")
 append_if_installed(devmenu, { "tiled", "tiled" }, "tiled")
 append_if_installed(devmenu, { "unity", "unityhub" }, "unityhub")
 
@@ -91,6 +91,10 @@ append_if_installed(workmenu, { "zoom", "zoom" }, "zoom")
 
 -- TODO: it seems like inserting into the tables after awful.menu is called works fine but idk...
 -- keep an eye on it i guess
+-- TODO: i wanna make it so submenus with nothing in them aren't added
+-- problem is that since populating submenus is async i'd need to wait until they're
+-- populated before checking if they're still empty, which would involve writing an entire
+-- thing for waiting until multiple async functions complete.....
 local mymainmenu = awful.menu({
     items = {
         { "awesome",  myawesomemenu, beautiful.awesome_icon },
@@ -98,12 +102,12 @@ local mymainmenu = awful.menu({
         { "games",    gamesmenu },
         { "game dev", devmenu },
         { "graphics", graphicsmenu },
-        { "audio", audiomenu },
+        { "audio",    audiomenu },
         { "circuits", circuitsmenu },
-        { "work", workmenu },
+        { "work",     workmenu },
         { "browser",  "firefox" },
-        { "email",  "thunderbird" },
-        { "chat",     "discord-accelerated" },
+        { "email",    "thunderbird" },
+        { "chat",     "netns-exec tailhole discord-accelerated" },
         { "terminal", terminal }
     }
 })
