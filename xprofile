@@ -37,6 +37,9 @@ command -v fcitx5 > /dev/null 2>&1 && fcitx5 &
 # app for hiding the mouse cursor when stationary
 command -v unclutter > /dev/null 2>&1 && unclutter &
 
+# app for disabling screensaver/sleep/etc
+command -v caffeine > /dev/null 2>&1 && caffeine &
+
 # color profile
 # TODO: is there somewhere earlier i should be loading this?
 command -v xiccd > /dev/null 2>&1 && xiccd &
